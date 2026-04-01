@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="段泽舟网站社交分享图">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f8f3e8" />
+      <stop offset="100%" stop-color="#efe4cb" />
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.2" cy="0.2" r="0.5">
+      <stop offset="0%" stop-color="#c34a36" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#c34a36" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.82" cy="0.22" r="0.44">
+      <stop offset="0%" stop-color="#1d5c63" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#1d5c63" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glowA)" />
+  <rect width="1200" height="630" fill="url(#glowB)" />
+  <rect x="66" y="66" width="1068" height="498" rx="34" fill="#fff9ef" fill-opacity="0.74" stroke="#17212d" stroke-opacity="0.12" />
+  <rect x="112" y="112" width="96" height="96" rx="24" fill="#17212d" />
+  <text x="160" y="173" text-anchor="middle" font-family="Avenir Next, Trebuchet MS, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="#fff8ee">DZ</text>
+  <text x="112" y="286" font-family="Georgia, Palatino Linotype, Book Antiqua, serif" font-size="84" font-weight="700" fill="#17212d">段泽舟</text>
+  <text x="112" y="356" font-family="Avenir Next, Trebuchet MS, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#a6321d">AI BUILDER</text>
+  <text x="112" y="438" font-family="Avenir Next, Trebuchet MS, Segoe UI, sans-serif" font-size="30" fill="#5e655f">把 AI 能力变成真正能上线、能交付、能持续运行的产品。</text>
+  <text x="112" y="504" font-family="Avenir Next, Trebuchet MS, Segoe UI, sans-serif" font-size="24" fill="#1d5c63">zezhou.xyz</text>
+</svg>

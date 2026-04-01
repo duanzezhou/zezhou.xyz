@@ -1,0 +1,488 @@
+:root {
+  --bg: #f7f0e3;
+  --bg-deep: #ebdcc1;
+  --paper: rgba(255, 249, 239, 0.82);
+  --ink: #17212d;
+  --muted: #5e655f;
+  --accent: #c34a36;
+  --accent-strong: #a6321d;
+  --secondary: #1d5c63;
+  --line: rgba(23, 33, 45, 0.14);
+  --shadow: 0 24px 80px rgba(56, 37, 15, 0.14);
+  --radius-lg: 32px;
+  --radius-md: 20px;
+  --max-width: 1160px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(195, 74, 54, 0.16), transparent 32%),
+    radial-gradient(circle at 85% 18%, rgba(29, 92, 99, 0.16), transparent 26%),
+    linear-gradient(180deg, #f8f3e8 0%, #f5ead6 45%, #efe4cb 100%);
+  font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(23, 33, 45, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 33, 45, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 88%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1;
+}
+
+.page-shell {
+  position: relative;
+  overflow: clip;
+}
+
+.ambient {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.ambient-left {
+  top: 8rem;
+  left: -10rem;
+  background: rgba(195, 74, 54, 0.12);
+}
+
+.ambient-right {
+  top: 24rem;
+  right: -8rem;
+  background: rgba(29, 92, 99, 0.14);
+}
+
+.site-header,
+.section,
+.site-footer {
+  width: min(calc(100% - 2rem), var(--max-width));
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.site-header {
+  padding: 1.25rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.brand-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.95rem;
+  background: var(--ink);
+  color: #fff8ee;
+  box-shadow: var(--shadow);
+}
+
+.brand-text {
+  font-size: 0.95rem;
+}
+
+.site-nav {
+  display: inline-flex;
+  gap: 1.4rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 249, 239, 0.65);
+  backdrop-filter: blur(12px);
+}
+
+.site-nav a {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.site-nav a:hover,
+.contact-links a:hover {
+  color: var(--accent-strong);
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.hero {
+  min-height: calc(100vh - 5rem);
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
+  padding-top: 4rem;
+}
+
+.eyebrow {
+  color: var(--accent-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.hero h1,
+.section-heading h2,
+.contact-card h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.hero h1 {
+  margin-top: 1rem;
+  font-size: clamp(3.6rem, 8vw, 6.6rem);
+  max-width: 11ch;
+}
+
+.hero-text {
+  max-width: 38rem;
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8.5rem;
+  padding: 0.95rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: var(--ink);
+  color: #fff8ee;
+}
+
+.button-secondary {
+  border: 1px solid var(--line);
+  background: rgba(255, 249, 239, 0.7);
+}
+
+.hero-panel,
+.stat-card,
+.quote-card,
+.project-card,
+.note-card,
+.contact-card {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hero-panel {
+  padding: 1.6rem;
+  border-radius: var(--radius-lg);
+  transform: rotate(2deg);
+}
+
+.panel-label {
+  color: var(--secondary);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panel-list {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.panel-list li + li {
+  margin-top: 0.8rem;
+}
+
+.status-row {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.status-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #4ca364;
+  box-shadow: 0 0 0 6px rgba(76, 163, 100, 0.14);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 0;
+}
+
+.stat-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+}
+
+.stat-number {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 2.8rem;
+  color: var(--secondary);
+}
+
+.section-heading {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.section-heading h2,
+.contact-card h2 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+.about-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+}
+
+.about-copy {
+  display: grid;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.quote-card {
+  display: flex;
+  align-items: end;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(195, 74, 54, 0.12), transparent 55%),
+    var(--paper);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.8rem;
+}
+
+.project-grid,
+.notes-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.project-card,
+.note-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+}
+
+.project-card {
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0)),
+    var(--paper);
+}
+
+.card-tag {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(29, 92, 99, 0.1);
+  color: var(--secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card h3,
+.note-card h3 {
+  font-size: 1.28rem;
+  margin: 1rem 0 0.8rem;
+}
+
+.project-card p,
+.note-card p {
+  color: var(--muted);
+}
+
+.notes-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.contact-section {
+  padding-bottom: 5.5rem;
+}
+
+.contact-card {
+  padding: 2rem;
+  border-radius: calc(var(--radius-lg) + 8px);
+  background:
+    radial-gradient(circle at top right, rgba(29, 92, 99, 0.18), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(195, 74, 54, 0.14), transparent 32%),
+    rgba(255, 249, 239, 0.82);
+}
+
+.contact-card p:not(.eyebrow) {
+  margin-top: 1rem;
+  max-width: 38rem;
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.8rem;
+  font-weight: 800;
+}
+
+.site-footer {
+  padding-bottom: 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 720ms ease,
+    transform 720ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .about-grid,
+  .project-grid,
+  .notes-grid,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 3rem;
+  }
+
+  .hero-panel {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.8rem;
+    overflow-x: auto;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 18vw, 4.2rem);
+  }
+
+  .quote-card {
+    min-height: 12rem;
+    font-size: 1.45rem;
+  }
+
+  .contact-card,
+  .hero-panel,
+  .project-card,
+  .note-card,
+  .stat-card,
+  .quote-card {
+    padding: 1.25rem;
+  }
+}
